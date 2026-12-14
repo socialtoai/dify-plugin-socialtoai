@@ -1,0 +1,161 @@
+identity:
+  name: comments
+  author: socialtoai
+  label:
+    en_US: Read comments
+    zh_Hans: 读评论
+description:
+  human:
+    en_US: Read the comments under one post or video. Commenters are anonymised. Most calls cost 2 credits; some platforms cost more, as listed on the SocialToAI platforms page. Failed calls are free.
+    zh_Hans: 读一条帖子或视频下的评论，评论者做了匿名处理。多数调用 2 积分，少数平台更贵，以 SocialToAI 官网平台页的价目为准。失败不扣。
+  llm: Read the public comments under one post or video, given its link or id. Returns comment items with text, likes and time, plus cost_credits.
+parameters:
+- name: platform
+  type: select
+  required: true
+  form: llm
+  label:
+    en_US: Platform
+    zh_Hans: 平台
+  human_description:
+    en_US: The platform to read.
+    zh_Hans: 要读取的平台。
+  llm_description: 'The platform, one of: tiktok, instagram, x, reddit, youtube, facebook, xiaohongshu, douyin, weibo, wechat, bilibili, zhihu, kuaishou, wechat_channels.'
+  options:
+  - value: tiktok
+    label:
+      en_US: TikTok
+      zh_Hans: TikTok
+  - value: instagram
+    label:
+      en_US: Instagram
+      zh_Hans: Instagram
+  - value: x
+    label:
+      en_US: X (Twitter)
+      zh_Hans: X（推特）
+  - value: reddit
+    label:
+      en_US: Reddit
+      zh_Hans: Reddit
+  - value: youtube
+    label:
+      en_US: YouTube
+      zh_Hans: YouTube
+  - value: facebook
+    label:
+      en_US: Facebook
+      zh_Hans: Facebook
+  - value: xiaohongshu
+    label:
+      en_US: Xiaohongshu (RedNote)
+      zh_Hans: 小红书
+  - value: douyin
+    label:
+      en_US: Douyin
+      zh_Hans: 抖音
+  - value: weibo
+    label:
+      en_US: Weibo
+      zh_Hans: 微博
+  - value: wechat
+    label:
+      en_US: WeChat Articles
+      zh_Hans: 微信公众号
+  - value: bilibili
+    label:
+      en_US: Bilibili
+      zh_Hans: B 站
+  - value: zhihu
+    label:
+      en_US: Zhihu
+      zh_Hans: 知乎
+  - value: kuaishou
+    label:
+      en_US: Kuaishou
+      zh_Hans: 快手
+  - value: wechat_channels
+    label:
+      en_US: WeChat Channels
+      zh_Hans: 微信视频号
+- name: target
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Post link or ID
+    zh_Hans: 内容链接或 ID
+  human_description:
+    en_US: The post or video, as its link or its platform id.
+    zh_Hans: 帖子或视频的链接，或它在平台上的 ID。
+  llm_description: 'The post or video: its full link, or its platform id.'
+- name: sort
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Sort
+    zh_Hans: 排序
+  human_description:
+    en_US: 'Optional order, as the platform offers it: relevance, latest or popular on most platforms.'
+    zh_Hans: 可选排序，按平台支持的来：多数平台是 relevance、latest、popular。
+  llm_description: 'Optional sort order. Common values: relevance, latest, popular. If a value is not offered on that platform, the error lists the allowed ones.'
+- name: limit
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: How many
+    zh_Hans: 条数
+  human_description:
+    en_US: How many results you want. Several pages are read in one call if needed, each page billed as a call. Leave empty for one page.
+    zh_Hans: 想要多少条。需要时一次调用里连读几页，每页按一次调用计费。不填就读一页。
+  llm_description: How many results to return; pages are read until there are that many, each page billed as a call. Leave empty for one page.
+  min: 1
+  max: 100
+- name: cursor
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Cursor
+    zh_Hans: 翻页游标
+  human_description:
+    en_US: next_cursor from the previous result, to read the next page.
+    zh_Hans: 上一次结果里的 next_cursor，用来读下一页。
+  llm_description: next_cursor from the previous result of the same call, to read the next page. Leave empty for the first page.
+- name: max_cost_credits
+  type: number
+  required: false
+  form: form
+  label:
+    en_US: Max credits per call
+    zh_Hans: 单次最多积分
+  human_description:
+    en_US: The most this call may cost. A call that would cost more is refused for free and the answer says the price.
+    zh_Hans: 这次调用最多花多少积分。超过就不运行、不扣费，并告诉你要多少。
+  llm_description: The most this call may cost in credits; over it, the call is refused for free with the quote.
+  min: 0
+output_schema:
+  type: object
+  properties:
+    items:
+      type: array
+      items:
+        type: object
+      description: 'The results: posts, comments or accounts, each with its link where the platform has one.'
+    count:
+      type: number
+      description: How many results came back.
+    cost_credits:
+      type: number
+      description: Credits this call cost.
+    has_more:
+      type: boolean
+      description: Whether there is a next page.
+    next_cursor:
+      type: string
+      description: Pass it as cursor to read the next page.
+extra:
+  python:
+    source: tools/comments.py

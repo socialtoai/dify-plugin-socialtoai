@@ -1,0 +1,177 @@
+identity:
+  name: brand_buzz
+  author: socialtoai
+  label:
+    en_US: Brand buzz
+    zh_Hans: 品牌口碑
+description:
+  human:
+    en_US: 'What people say about a brand or product on up to 5 platforms: the share of each attitude, what comes up most, and the most-engaged posts with their links. Priced before it runs: by default it answers the price only; set mode to run to run it. From 16 credits a platform.'
+    zh_Hans: 一个品牌或产品在最多 5 个平台上的口碑：正负面占比、被提得最多的点、互动最高的帖子和链接。先报价再运行：默认只报价，mode 设成 run 才运行。每个平台 16 积分起。
+  llm: 'Brand buzz: what people say about a brand or product across 1-5 social platforms (attitude shares, top themes, most-engaged posts with links). Call with mode=quote first to get the price, tell the user, then call again with mode=run if they agree. If a run answers status=running with a handle, call again with only handle to read the result for free.'
+parameters:
+- name: brand
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Brand or product
+    zh_Hans: 品牌或产品
+  human_description:
+    en_US: The name to read about. Required unless handle is given.
+    zh_Hans: 要看的名字。填了 handle 时可以不填。
+  llm_description: The brand, product or topic name. Required unless handle is given.
+- name: about
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: What it is
+    zh_Hans: 它是什么
+  human_description:
+    en_US: 'Optional, one sentence: keeps out other things of the same name.'
+    zh_Hans: 可选，一句话说明，避免同名的东西混进来。
+  llm_description: Optional one sentence on what the brand is, to keep out other things with the same name.
+- name: platforms
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Platforms
+    zh_Hans: 平台
+  human_description:
+    en_US: 'Optional, 1 to 5, comma-separated: tiktok, instagram, x, reddit, youtube, linkedin, threads, pinterest, xiaohongshu, douyin, weibo, wechat, bilibili, zhihu, kuaishou, wechat_channels, tieba. Left empty: the usual three for the name''s language.'
+    zh_Hans: 可选，1 到 5 个，用逗号分隔：tiktok, instagram, x, reddit, youtube, linkedin, threads, pinterest, xiaohongshu, douyin, weibo, wechat, bilibili, zhihu, kuaishou, wechat_channels, tieba。不填就按名字的语言选常用的三个。
+  llm_description: 'Optional comma-separated list of 1-5 platforms from: tiktok, instagram, x, reddit, youtube, linkedin, threads, pinterest, xiaohongshu, douyin, weibo, wechat, bilibili, zhihu, kuaishou, wechat_channels, tieba. Empty: the usual three for the name''s language.'
+- name: compare_with
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Compare with
+    zh_Hans: 对比对象
+  human_description:
+    en_US: Optional, up to 2 competitors, comma-separated. Each is priced on its own.
+    zh_Hans: 可选，最多 2 个竞品，用逗号分隔，各自计价。
+  llm_description: Optional comma-separated list of up to 2 competitor names, each priced on its own.
+- name: window
+  type: select
+  required: false
+  form: llm
+  default: 30d
+  label:
+    en_US: Time window
+    zh_Hans: 时间范围
+  human_description:
+    en_US: How far back to read.
+    zh_Hans: 往前看多久。
+  llm_description: 'How far back to read: 7d, 30d or 90d.'
+  options:
+  - value: 7d
+    label:
+      en_US: 7d
+      zh_Hans: 7d
+  - value: 30d
+    label:
+      en_US: 30d
+      zh_Hans: 30d
+  - value: 90d
+    label:
+      en_US: 90d
+      zh_Hans: 90d
+- name: scale
+  type: select
+  required: false
+  form: llm
+  default: small
+  label:
+    en_US: Depth
+    zh_Hans: 深度
+  human_description:
+    en_US: 'small: up to 40 posts a platform, no comments. medium: about 100 posts and some comments. large: about 200 posts and more comments (after a first purchase).'
+    zh_Hans: small：每个平台最多 40 条帖子，不读评论。medium：约 100 条加部分评论。large：约 200 条加更多评论（首次购买后可用）。
+  llm_description: small, medium or large. Start with small.
+  options:
+  - value: small
+    label:
+      en_US: small
+      zh_Hans: small
+  - value: medium
+    label:
+      en_US: medium
+      zh_Hans: medium
+  - value: large
+    label:
+      en_US: large
+      zh_Hans: large
+- name: mode
+  type: select
+  required: false
+  form: llm
+  default: quote
+  label:
+    en_US: Quote or run
+    zh_Hans: 报价还是运行
+  human_description:
+    en_US: 'quote: answer the price only, free. run: run it, billed at most the quoted price. auto: run when it costs at most 100 credits and finishes within the request, otherwise quote.'
+    zh_Hans: quote：只报价，免费。run：运行，最多扣报价的积分。auto：100 积分以内且能当场跑完就运行，否则报价。
+  llm_description: quote (default, free, returns the price), run (runs it), or auto.
+  options:
+  - value: quote
+    label:
+      en_US: quote
+      zh_Hans: quote
+  - value: run
+    label:
+      en_US: run
+      zh_Hans: run
+  - value: auto
+    label:
+      en_US: auto
+      zh_Hans: auto
+- name: max_cost_credits
+  type: number
+  required: false
+  form: form
+  label:
+    en_US: Max credits per call
+    zh_Hans: 单次最多积分
+  human_description:
+    en_US: The most this call may cost. A call that would cost more is refused for free and the answer says the price.
+    zh_Hans: 这次调用最多花多少积分。超过就不运行、不扣费，并告诉你要多少。
+  llm_description: The most this call may cost in credits; over it, the call is refused for free with the quote.
+  min: 0
+- name: handle
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Result handle
+    zh_Hans: 结果 handle
+  human_description:
+    en_US: Read a result that was still running, by its handle. Free. Other inputs are ignored.
+    zh_Hans: 按 handle 读一个还在运行的结果，免费；其他输入不看。
+  llm_description: The handle of a run that answered status=running. Reading is free; other inputs are ignored.
+output_schema:
+  type: object
+  properties:
+    items:
+      type: array
+      items:
+        type: object
+      description: 'The results: posts, comments or accounts, each with its link where the platform has one.'
+    count:
+      type: number
+      description: How many results came back.
+    cost_credits:
+      type: number
+      description: Credits this call cost.
+    has_more:
+      type: boolean
+      description: Whether there is a next page.
+    next_cursor:
+      type: string
+      description: Pass it as cursor to read the next page.
+extra:
+  python:
+    source: tools/brand_buzz.py

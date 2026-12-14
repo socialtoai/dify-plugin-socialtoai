@@ -1,0 +1,39 @@
+version: 0.0.1
+type: plugin
+author: socialtoai
+name: socialtoai
+repo: https://github.com/socialtoai/dify-plugin-socialtoai
+contact: listings@socialtoai.com
+label:
+  en_US: SocialToAI
+  zh_Hans: SocialToAI
+description:
+  en_US: Read public posts, comments and profiles from 19 platforms with one API key, RedNote, Douyin and Weibo next to TikTok, X and Reddit. Pay per call; failed calls are free.
+  zh_Hans: 给 Dify 的 Agent 和工作流加上社媒读取：填关键词、链接或账号，拿回国内外 19 个平台的公开内容，从 B 站、知乎到 YouTube、Reddit，输出字段统一。按次计费，失败不扣。
+icon: icon.svg
+icon_dark: icon-dark.svg
+tags:
+  - social
+  - search
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/socialtoai.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+network:
+  domains:
+    - api.socialtoai.com
+created_at: 2026-12-11T09:38:35.992219+08:00
+privacy: PRIVACY.md
+verified: false

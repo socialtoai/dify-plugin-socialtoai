@@ -1,0 +1,38 @@
+identity:
+  author: socialtoai
+  name: socialtoai
+  label:
+    en_US: SocialToAI
+    zh_Hans: SocialToAI
+  description:
+    en_US: Public posts, comments and profiles from 19 platforms, RedNote, Douyin and Weibo next to TikTok, X and Reddit, with one API key.
+    zh_Hans: 同一套工具、同一种输出，在 Agent 和工作流里搜内容、读评论、看账号，国内国外 19 个平台换个下拉选项就行。
+  icon: icon.svg
+  icon_dark: icon-dark.svg
+  tags:
+    - social
+    - search
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: SocialToAI API key
+      zh_Hans: SocialToAI API Key
+    placeholder:
+      en_US: Paste your SocialToAI API key
+      zh_Hans: 粘贴你的 SocialToAI API Key
+    help:
+      en_US: Create a key in the SocialToAI console. Checking it on save is free.
+      zh_Hans: 在 SocialToAI 控制台创建 Key。保存时校验不扣积分。
+    url: https://socialtoai.com/console/keys/
+tools:
+  - tools/search.yaml
+  - tools/content_detail.yaml
+  - tools/comments.yaml
+  - tools/user_posts.yaml
+  - tools/user_profile.yaml
+  - tools/brand_buzz.yaml
+extra:
+  python:
+    source: provider/socialtoai.py

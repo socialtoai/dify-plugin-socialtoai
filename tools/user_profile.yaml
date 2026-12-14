@@ -1,0 +1,167 @@
+identity:
+  name: user_profile
+  author: socialtoai
+  label:
+    en_US: Account profile
+    zh_Hans: 账号资料
+description:
+  human:
+    en_US: 'Get one account''s public profile: name, bio, verification and follower counts. Most calls cost 2 credits; some platforms cost more, as listed on the SocialToAI platforms page. Failed calls are free.'
+    zh_Hans: 读一个账号的公开资料：名字、简介、认证和粉丝数。多数调用 2 积分，少数平台更贵，以 SocialToAI 官网平台页的价目为准。失败不扣。
+  llm: 'Get one account''s public profile: name, bio, verification, followers and following. Returns it as the single item, plus cost_credits.'
+parameters:
+- name: platform
+  type: select
+  required: true
+  form: llm
+  label:
+    en_US: Platform
+    zh_Hans: 平台
+  human_description:
+    en_US: The platform to read.
+    zh_Hans: 要读取的平台。
+  llm_description: 'The platform, one of: tiktok, instagram, x, reddit, youtube, facebook, linkedin, threads, telegram, xiaohongshu, douyin, weibo, wechat, bilibili, zhihu, kuaishou, wechat_channels.'
+  options:
+  - value: tiktok
+    label:
+      en_US: TikTok
+      zh_Hans: TikTok
+  - value: instagram
+    label:
+      en_US: Instagram
+      zh_Hans: Instagram
+  - value: x
+    label:
+      en_US: X (Twitter)
+      zh_Hans: X（推特）
+  - value: reddit
+    label:
+      en_US: Reddit
+      zh_Hans: Reddit
+  - value: youtube
+    label:
+      en_US: YouTube
+      zh_Hans: YouTube
+  - value: facebook
+    label:
+      en_US: Facebook
+      zh_Hans: Facebook
+  - value: linkedin
+    label:
+      en_US: LinkedIn
+      zh_Hans: LinkedIn
+  - value: threads
+    label:
+      en_US: Threads
+      zh_Hans: Threads
+  - value: telegram
+    label:
+      en_US: Telegram
+      zh_Hans: Telegram
+  - value: xiaohongshu
+    label:
+      en_US: Xiaohongshu (RedNote)
+      zh_Hans: 小红书
+  - value: douyin
+    label:
+      en_US: Douyin
+      zh_Hans: 抖音
+  - value: weibo
+    label:
+      en_US: Weibo
+      zh_Hans: 微博
+  - value: wechat
+    label:
+      en_US: WeChat Articles
+      zh_Hans: 微信公众号
+  - value: bilibili
+    label:
+      en_US: Bilibili
+      zh_Hans: B 站
+  - value: zhihu
+    label:
+      en_US: Zhihu
+      zh_Hans: 知乎
+  - value: kuaishou
+    label:
+      en_US: Kuaishou
+      zh_Hans: 快手
+  - value: wechat_channels
+    label:
+      en_US: WeChat Channels
+      zh_Hans: 微信视频号
+- name: account
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Account
+    zh_Hans: 账号
+  human_description:
+    en_US: The account as a profile link, a username (handle) or an id, whichever the platform takes.
+    zh_Hans: 账号主页链接、用户名（handle）或 ID，按平台支持的填。
+  llm_description: 'The account: a profile link, a username/handle, or a platform id.'
+- name: account_type
+  type: select
+  required: false
+  form: llm
+  default: auto
+  label:
+    en_US: Account is a
+    zh_Hans: 账号填的是
+  human_description:
+    en_US: 'Leave on auto unless the platform needs it said: auto, username, id or url.'
+    zh_Hans: 一般用 auto；平台分不清时指定 username、id 或 url。
+  llm_description: 'How to read account: auto (default), username, id or url.'
+  options:
+  - value: auto
+    label:
+      en_US: auto
+      zh_Hans: auto
+  - value: username
+    label:
+      en_US: username
+      zh_Hans: username
+  - value: id
+    label:
+      en_US: id
+      zh_Hans: id
+  - value: url
+    label:
+      en_US: url
+      zh_Hans: url
+- name: max_cost_credits
+  type: number
+  required: false
+  form: form
+  label:
+    en_US: Max credits per call
+    zh_Hans: 单次最多积分
+  human_description:
+    en_US: The most this call may cost. A call that would cost more is refused for free and the answer says the price.
+    zh_Hans: 这次调用最多花多少积分。超过就不运行、不扣费，并告诉你要多少。
+  llm_description: The most this call may cost in credits; over it, the call is refused for free with the quote.
+  min: 0
+output_schema:
+  type: object
+  properties:
+    items:
+      type: array
+      items:
+        type: object
+      description: 'The results: posts, comments or accounts, each with its link where the platform has one.'
+    count:
+      type: number
+      description: How many results came back.
+    cost_credits:
+      type: number
+      description: Credits this call cost.
+    has_more:
+      type: boolean
+      description: Whether there is a next page.
+    next_cursor:
+      type: string
+      description: Pass it as cursor to read the next page.
+extra:
+  python:
+    source: tools/user_profile.py

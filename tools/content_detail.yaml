@@ -1,0 +1,154 @@
+identity:
+  name: content_detail
+  author: socialtoai
+  label:
+    en_US: Post details
+    zh_Hans: 内容详情
+description:
+  human:
+    en_US: 'Get one post or video by its link or id: its text, author, numbers and media. Most calls cost 2 credits; some platforms cost more, as listed on the SocialToAI platforms page. Failed calls are free.'
+    zh_Hans: 按链接或 ID 读一条帖子或视频：正文、作者、互动数和媒体。多数调用 2 积分，少数平台更贵，以 SocialToAI 官网平台页的价目为准。失败不扣。
+  llm: Get one public post or video by its link or id. Returns the item with url, text, author and metrics, plus cost_credits.
+parameters:
+- name: platform
+  type: select
+  required: true
+  form: llm
+  label:
+    en_US: Platform
+    zh_Hans: 平台
+  human_description:
+    en_US: The platform to read.
+    zh_Hans: 要读取的平台。
+  llm_description: 'The platform, one of: tiktok, instagram, x, reddit, youtube, facebook, linkedin, threads, telegram, pinterest, xiaohongshu, douyin, weibo, wechat, bilibili, zhihu, kuaishou, wechat_channels.'
+  options:
+  - value: tiktok
+    label:
+      en_US: TikTok
+      zh_Hans: TikTok
+  - value: instagram
+    label:
+      en_US: Instagram
+      zh_Hans: Instagram
+  - value: x
+    label:
+      en_US: X (Twitter)
+      zh_Hans: X（推特）
+  - value: reddit
+    label:
+      en_US: Reddit
+      zh_Hans: Reddit
+  - value: youtube
+    label:
+      en_US: YouTube
+      zh_Hans: YouTube
+  - value: facebook
+    label:
+      en_US: Facebook
+      zh_Hans: Facebook
+  - value: linkedin
+    label:
+      en_US: LinkedIn
+      zh_Hans: LinkedIn
+  - value: threads
+    label:
+      en_US: Threads
+      zh_Hans: Threads
+  - value: telegram
+    label:
+      en_US: Telegram
+      zh_Hans: Telegram
+  - value: pinterest
+    label:
+      en_US: Pinterest
+      zh_Hans: Pinterest
+  - value: xiaohongshu
+    label:
+      en_US: Xiaohongshu (RedNote)
+      zh_Hans: 小红书
+  - value: douyin
+    label:
+      en_US: Douyin
+      zh_Hans: 抖音
+  - value: weibo
+    label:
+      en_US: Weibo
+      zh_Hans: 微博
+  - value: wechat
+    label:
+      en_US: WeChat Articles
+      zh_Hans: 微信公众号
+  - value: bilibili
+    label:
+      en_US: Bilibili
+      zh_Hans: B 站
+  - value: zhihu
+    label:
+      en_US: Zhihu
+      zh_Hans: 知乎
+  - value: kuaishou
+    label:
+      en_US: Kuaishou
+      zh_Hans: 快手
+  - value: wechat_channels
+    label:
+      en_US: WeChat Channels
+      zh_Hans: 微信视频号
+- name: target
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Post link or ID
+    zh_Hans: 内容链接或 ID
+  human_description:
+    en_US: The post or video, as its link or its platform id.
+    zh_Hans: 帖子或视频的链接，或它在平台上的 ID。
+  llm_description: 'The post or video: its full link, or its platform id.'
+- name: include_transcript
+  type: boolean
+  required: false
+  form: llm
+  default: false
+  label:
+    en_US: Include transcript
+    zh_Hans: 附带字幕文本
+  human_description:
+    en_US: Also fetch the video's transcript where the platform has one; billed on its own.
+    zh_Hans: 同时取视频的字幕文本（平台有的话），单独计费。
+  llm_description: true to also fetch the video's transcript, billed on its own.
+- name: max_cost_credits
+  type: number
+  required: false
+  form: form
+  label:
+    en_US: Max credits per call
+    zh_Hans: 单次最多积分
+  human_description:
+    en_US: The most this call may cost. A call that would cost more is refused for free and the answer says the price.
+    zh_Hans: 这次调用最多花多少积分。超过就不运行、不扣费，并告诉你要多少。
+  llm_description: The most this call may cost in credits; over it, the call is refused for free with the quote.
+  min: 0
+output_schema:
+  type: object
+  properties:
+    items:
+      type: array
+      items:
+        type: object
+      description: 'The results: posts, comments or accounts, each with its link where the platform has one.'
+    count:
+      type: number
+      description: How many results came back.
+    cost_credits:
+      type: number
+      description: Credits this call cost.
+    has_more:
+      type: boolean
+      description: Whether there is a next page.
+    next_cursor:
+      type: string
+      description: Pass it as cursor to read the next page.
+extra:
+  python:
+    source: tools/content_detail.py
